@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Defensa Oral – MediLink | by Chiguin</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0a0f1e;
+    --surface: #111827;
+    --surface2: #1a2233;
+    --border: #1e2d45;
+    --accent: #3b82f6;
+    --accent2: #6366f1;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --pill-a: #1e3a5f;
+    --pill-b: #1a2d1a;
+    --pill-a-text: #93c5fd;
+    --pill-b-text: #6ee7b7;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* TOPBAR */
+  .topbar {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 12px; }
+  .logo-badge {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: white;
+  }
+  .topbar-title { font-size: 14px; font-weight: 600; color: var(--text); }
+  .topbar-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .by-chiguin {
+    font-size: 11px;
+    color: var(--accent2);
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    opacity: 0.8;
+  }
+
+  /* MAIN */
+  .main { max-width: 860px; margin: 0 auto; padding: 28px 20px 60px; }
+
+  /* PLAYER HERO */
+  .player-hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #0f2027 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 24px;
+  }
+  .hero-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .hero-title { font-size: 22px; font-weight: 700; color: white; margin-bottom: 4px; }
+  .hero-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+
+  /* GLOBAL CONTROLS */
+  .global-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-primary:hover { background: #2563eb; }
+  .btn-green { background: var(--green); color: white; }
+  .btn-green:hover { background: #059669; }
+  .btn-ghost {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { background: var(--border); }
+  .btn-red { background: var(--red); color: white; }
+  .btn-red:hover { background: #dc2626; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* SPEED CONTROL */
+  .speed-group {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px 10px;
+  }
+  .speed-label { font-size: 11px; color: var(--muted); }
+  .speed-input {
+    width: 60px;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    outline: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  /* VOICE SELECTOR */
+  .voice-group {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 4px 10px;
+    flex: 1;
+    min-width: 200px;
+  }
+  .voice-label { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .voice-select {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    cursor: pointer;
+    flex: 1;
+  }
+  .voice-select option { background: #1a2233; }
+
+  /* STATUS */
+  .status-bar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px;
+    background: var(--surface2);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--muted);
+    transition: background 0.3s;
+    flex-shrink: 0;
+  }
+  .status-dot.playing { background: var(--green); animation: pulse 1.5s infinite; }
+  .status-dot.paused { background: var(--amber); }
+  @keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .status-text { font-size: 12px; color: var(--muted); flex: 1; }
+  .status-progress { font-size: 11px; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    transition: width 0.3s;
+    width: 0%;
+  }
+
+  /* TABS */
+  .tabs { display: flex; gap: 4px; margin-bottom: 20px; overflow-x: auto; }
+  .tab-btn {
+    padding: 7px 14px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+  .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+  .tab-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+  /* SEGMENTS */
+  .segment {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .segment.active { border-color: var(--accent); }
+  .segment.playing { border-color: var(--green); }
+
+  .segment-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+  }
+  .segment-header:hover { background: var(--surface2); }
+
+  .seg-num {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+    transition: all 0.2s;
+  }
+  .segment.playing .seg-num { background: var(--green); border-color: var(--green); color: white; }
+  .segment.active .seg-num { background: var(--accent); border-color: var(--accent); color: white; }
+
+  .seg-info { flex: 1; }
+  .seg-title { font-size: 13px; font-weight: 600; color: var(--text); }
+  .seg-meta { font-size: 11px; color: var(--muted); margin-top: 2px; display: flex; gap: 8px; }
+
+  .speaker-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+  }
+  .tag-a { background: var(--pill-a); color: var(--pill-a-text); }
+  .tag-b { background: var(--pill-b); color: var(--pill-b-text); }
+
+  .seg-play-btn {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .seg-play-btn:hover { background: var(--accent); border-color: var(--accent); }
+  .segment.playing .seg-play-btn { background: var(--green); border-color: var(--green); }
+
+  .segment-body {
+    padding: 0 16px 14px;
+    display: none;
+  }
+  .segment.expanded .segment-body { display: block; }
+
+  .dialogue-line {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--surface2);
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .dialogue-line.speaker-a { border-left-color: var(--accent); }
+  .dialogue-line.speaker-b { border-left-color: var(--green); }
+  .dialogue-line.current { background: #1e2d45; }
+
+  .dl-speaker {
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 80px;
+    padding-top: 2px;
+    letter-spacing: 0.05em;
+  }
+  .speaker-a .dl-speaker { color: var(--accent); }
+  .speaker-b .dl-speaker { color: var(--green); }
+
+  .dl-text { font-size: 13px; line-height: 1.6; color: var(--text); }
+
+  /* FLOW DIAGRAM */
+  .flow-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    line-height: 1.8;
+  }
+  .flow-arrow { color: var(--muted); }
+
+  /* KEY CONCEPTS CHIPS */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .chip-accent { border-color: var(--accent); color: var(--accent); }
+  .chip-green { border-color: var(--green); color: var(--green); }
+  .chip-amber { border-color: var(--amber); color: var(--amber); }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 32px;
+  }
+  .footer span { color: var(--accent2); font-weight: 600; }
+
+  /* WARN BOX */
+  .warn-box {
+    background: #1c1408;
+    border: 1px solid #78350f;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--amber);
+    margin-bottom: 16px;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media (max-width: 600px) {
+    .main { padding: 16px 12px 40px; }
+    .hero-title { font-size: 18px; }
+    .global-controls { gap: 7px; }
+    .btn { padding: 7px 12px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="logo-badge">MEDILINK</div>
+    <div>
+      <div class="topbar-title">Defensa Oral · Microservicios Spring Boot</div>
+      <div class="topbar-sub">Preparación técnica completa — Podcast interactivo</div>
+    </div>
+  </div>
+  <div class="by-chiguin">by Chiguin</div>
+</div>
+
+<div class="main">
+
+  <div class="player-hero">
+    <div class="hero-label">🎓 Guía de estudio oral</div>
+    <div class="hero-title">Docker · Eureka · Gateway · Swagger · HATEOAS</div>
+    <div class="hero-sub">Podcast técnico en formato conversación profesor–estudiante · Proyecto MediLink</div>
+
+    <div class="warn-box">
+      ⚠️ Usa Chrome o Edge para mejor compatibilidad de voces. Si no escuchas audio, haz clic en "🔊 Reproducir Todo" o selecciona un segmento individual.
+    </div>
+
+    <div class="global-controls">
+      <button class="btn btn-green" id="playAllBtn" onclick="playAll()">▶ Reproducir Todo</button>
+      <button class="btn btn-ghost" id="pauseBtn" onclick="pauseAudio()" disabled>⏸ Pausar</button>
+      <button class="btn btn-ghost" id="resumeBtn" onclick="resumeAudio()" disabled>▶ Continuar</button>
+      <button class="btn btn-red" onclick="stopAudio()">⏹ Detener</button>
+      <div class="speed-group">
+        <span class="speed-label">⚡</span>
+        <input type="range" class="speed-input" id="speedRange" min="0.6" max="1.5" step="0.05" value="0.9" oninput="updateSpeed(this.value)">
+        <span id="speedVal" style="font-size:12px;color:var(--accent);font-family:'JetBrains Mono',monospace;min-width:32px;">0.9×</span>
+      </div>
+    </div>
+
+    <div class="global-controls">
+      <div class="voice-group">
+        <span class="voice-label">🎤 Voz A (Explicador):</span>
+        <select class="voice-select" id="voiceA"></select>
+      </div>
+      <div class="voice-group">
+        <span class="voice-label">🎤 Voz B (Profesor):</span>
+        <select class="voice-select" id="voiceB"></select>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <div class="status-dot" id="statusDot"></div>
+      <div class="status-text" id="statusText">Listo · Selecciona un segmento o reproduce todo</div>
+      <div class="status-progress" id="statusProgress"></div>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+    <div class="tabs" id="tabsBar">
+      <button class="tab-btn active" onclick="filterTab('all', this)">Todos</button>
+      <button class="tab-btn" onclick="filterTab('docker', this)">🐳 Docker</button>
+      <button class="tab-btn" onclick="filterTab('eureka', this)">📡 Eureka</button>
+      <button class="tab-btn" onclick="filterTab('gateway', this)">🚪 Gateway</button>
+      <button class="tab-btn" onclick="filterTab('swagger', this)">📄 Swagger</button>
+      <button class="tab-btn" onclick="filterTab('hateoas', this)">🔗 HATEOAS</button>
+    </div>
+  </div>
+
+  <div id="segmentsContainer"></div>
+
+  <div class="footer">
+    MediLink · Defensa Oral · Microservicios Spring Boot &nbsp;|&nbsp; <span>by Chiguin</span>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// GUIÓN COMPLETO — 5 HERRAMIENTAS × 9 PUNTOS
+// Formato: { speaker: 'A'|'B', text: '...' }
+// ============================================================
+
+const segments = [
+  // ──────────────────────────────────────────────
+  // 0: INTRO
+  // ──────────────────────────────────────────────
+  {
+    id: 'intro',
+    topic: 'intro',
+    title: '🎓 Introducción al proyecto MediLink',
+    subtitle: 'Contexto general de la arquitectura',
+    flow: null,
+    chips: ['Spring Boot', 'Microservicios', 'Java', 'MySQL', 'REST API'],
+    lines: [
+      { s: 'A', t: 'Bienvenida a este podcast de preparación para tu defensa oral del proyecto MediLink. Soy tu explicador, y junto a mi colega el profesor, vamos a repasar las cinco herramientas más importantes de tu arquitectura de microservicios: Docker, Eureka Server, Spring Cloud Gateway, Swagger y HATEOAS.' },
+      { s: 'B', t: 'Y yo seré el profesor exigente. Voy a hacer exactamente las preguntas difíciles que puede hacerte un evaluador en una defensa real. Así que si puedes responder lo que escuches aquí, estás lista.' },
+      { s: 'A', t: 'MediLink es un sistema de salud construido con arquitectura de microservicios en Spring Boot. Tiene servicios independientes: Citas en el puerto 3006, Agenda Médica, Pagos, Historial Clínico y Recetas. Cada uno tiene su propia base de datos MySQL. Todo el tráfico externo entra por el Gateway en el puerto 8080, y los servicios se descubren entre sí a través de Eureka Server.' },
+      { s: 'B', t: 'Perfecto. Empecemos por la base. Sin esta herramienta, nada funciona de forma consistente en ningún ambiente. Hablo de Docker.' },
+    ]
+  },
+
+  // ──────────────────────────────────────────────
+  // 1: DOCKER — Qué es + problema
+  // ──────────────────────────────────────────────
+  {
+    id: 'docker-1',
+    topic: 'docker',
+    title: '🐳 Docker — Qué es y qué problema resuelve',
+    subtitle: 'La caja mágica que lo empaca todo',
+    flow: null,
+    chips: ['Container', 'Imagen', 'Dockerfile', 'Docker Hub', 'Portabilidad'],
+    lines: [
+      { s: 'A', t: 'Docker es una plataforma de contenedores. Un contenedor es como una caja sellada que contiene tu aplicación junto con todo lo que necesita para funcionar: el código, las librerías, la versión correcta de Java, las variables de entorno, todo. Esa caja funciona igual en tu computadora, en la del compañero, y en el servidor del cliente.' },
+      { s: 'B', t: '¿Y por qué eso importa? ¿No se puede simplemente instalar Java en todos lados?' },
+      { s: 'A', t: 'Claro que sí, pero ese es exactamente el problema. ¿Qué versión? ¿Con qué configuración? ¿Con qué base de datos? El problema clásico del desarrollo de software es "en mi máquina funciona", pero en el servidor del cliente no. Docker elimina ese problema porque lo que empacas es exactamente lo que se ejecuta, sin importar dónde.' },
+      { s: 'B', t: '¿Y en MediLink cómo usan Docker exactamente?' },
+      { s: 'A', t: 'En MediLink, cada microservicio tiene su propio Dockerfile. Por ejemplo, el microservicio de Citas tiene un Dockerfile que dice: usa Java 17, copia el archivo JAR compilado, expón el puerto 3006, y ejecuta la aplicación. El docker-compose dot yml orquesta todos los servicios juntos, incluyendo las bases de datos MySQL independientes para cada microservicio.' },
+    ]
+  },
+
+  // ──────────────────────────────────────────────
+  // 2: DOCKER — Cómo funciona internamente
+  // ──────────────────────────────────────────────
+  {
+    id: 'docker-2',
+    topic: 'docker',
+    title: '🐳 Docker — Cómo funciona internamente',
+    subtitle: 'Imágenes, capas y contenedores',
+    flow: 'Dockerfile → docker build → Imagen (capas) → docker run → Contenedor en ejecución',
+    chips: ['Capa base', 'Layer cache', 'Namespace Linux', 'cgroups', 'docker-compose'],
+    lines: [
+      { s: 'A', t: 'Internamente, Docker funciona sobre tecnología del kernel de Linux llamada namespaces y cgroups. Los namespaces aíslan el proceso, el sistema de archivos y la red de cada contenedor. Los cgroups limitan cuánta CPU y memoria puede usar cada uno. El resultado es un proceso aislado que cree que está en su propio servidor.' },
+      { s: 'B', t: '¿Entonces es lo mismo que una máquina virtual?' },
+      { s: 'A', t: 'No, y esa es una pregunta clásica de evaluación. Una máquina virtual emula hardware completo y tiene su propio sistema operativo, lo cual consume mucho más memoria y tiempo de inicio. Un contenedor Docker comparte el kernel del sistema operativo anfitrión. Por eso un contenedor puede arrancar en segundos, mientras que una máquina virtual puede tardar minutos.' },
+      { s: 'B', t: '¿Cómo se construye una imagen Docker?' },
+      { s: 'A', t: 'Una imagen Docker se construye capa por capa, siguiendo las instrucciones del Dockerfile. La primera capa es la imagen base, por ejemplo openjdk 17. Luego cada instrucción como copiar archivos o instalar dependencias agrega una capa nueva. Docker guarda en caché cada capa, entonces si solo cambias tu código pero no las dependencias, la construcción es mucho más rápida.' },
+      { s: 'B', t: '¿Y docker-compose qué aporta?' },
+      { s: 'A', t: 'Docker Compose es el archivo que define cómo funcionan todos los contenedores juntos. En MediLink, el docker-compose tiene definidos el gateway, el servidor Eureka, el microservicio de Citas, el de Agenda Médica, el de Pagos, el de Historial, el de Recetas, y una base de datos MySQL por cada uno. Con un solo comando, docker-compose up, levanta todo el sistema completo.' },
+    ]
+  },
+
+  // ──────────────────────────────────────────────
+  // 3: DOCKER — Sin Docker + alternativas + preguntas
+  // ──────────────────────────────────────────────
+  {
+    id: 'docker-3',
+    topic: 'docker',
+    title: '🐳 Docker — Sin Docker, alternativas y preguntas difíciles',
+    subtitle: 'Qué pasa si no lo usan y cómo responder al profesor',
+    flow: null,
+    chips: ['Podman', 'Kubernetes', 'Nix', 'CI/CD', 'Reproducibilidad'],
+    lines: [
+      { s: 'B', t: '¿Qué pasa si no usan Docker?' },
+      { s: 'A', t: 'Sin Docker, cada desarrolladora del equipo tendría que configurar manualmente su entorno: instalar Java, configurar MySQL con las credenciales correctas, configurar variables de entorno, y rezar para que las versiones coincidan. El despliegue en producción sería igual de caótico. Los errores de configuración son la causa número uno de fallos en proyectos de software.' },
+      { s: 'B', t: '¿Podría reemplazarse Docker por algo más?' },
+      { s: 'A', t: 'Sí. La alternativa más directa es Podman, que es compatible con Docker pero no necesita un daemon con privilegios de root, lo cual lo hace más seguro. Para orquestación a gran escala, usarías Kubernetes sobre contenedores Docker. En proyectos más simples, podrías usar entornos virtuales o scripts de instalación, pero perderías toda la garantía de reproducibilidad.' },
+      { s: 'B', t: 'Pregunta trampa: ¿Por qué tienen una base de datos MySQL por microservicio y no una sola compartida?' },
+      { s: 'A', t: 'Esa es una pregunta fundamental de arquitectura de microservicios. El principio se llama Database per Service. Cada microservicio es independiente: el de Citas maneja su propia tabla, el de Pagos la suya, el de Historial la suya. Si tuviéramos una sola base de datos compartida, un cambio de esquema en el servicio de Citas podría romper el servicio de Pagos. Con bases de datos separadas, los servicios son verdaderamente independientes, pueden escalar de forma independiente y fallar sin afectarse mutuamente.' },
+      { s: 'B', t: '¿Cómo responderías eso en la defensa?' },
+      { s: 'A', t: 'Dirías: "Seguimos el patrón Database per Service, que es una práctica estándar en microservicios. Cada microservicio de MediLink tiene su propia base de datos MySQL contenida en un contenedor Docker independiente. Esto nos da autonomía de despliegue, aislamiento de fallos, y la libertad de que en el futuro, si el servicio de Citas creciera mucho, podríamos migrarlo a PostgreSQL sin tocar nada más."' },
+    ]
+  },
+
+  // ──────────────────────────────────────────────
+  // 4: EUREKA — Qué es + problema
+  // ──────────────────────────────────────────────
+  {
+    id: 'eureka-1',
+    topic: 'eureka',
+    title: '📡 Eureka Server — Qué es y qué problema resuelve',
+    subtitle: 'La guía telefónica de los microservicios',
+    flow: null,
+    chips: ['Service Discovery', 'Registro', 'Netflix OSS', 'Spring Cloud', 'Heartbeat'],
+    lines: [
+      { s: 'A', t: 'Eureka Server es un servidor de descubrimiento de servicios. Imagínalo como una guía telefónica viva para tus microservicios. En lugar de que el Gateway necesite saber de memoria en qué dirección IP y puerto está el microservicio de Citas, el microservicio de Citas se registra solo en Eureka al arrancar, y el Gateway le pregunta a Eureka cada vez que necesita encontrarlo.' },
+      { s: 'B', t: '¿Por qué no simplemente escribir la dirección fija en el Gateway?' },
+      { s: 'A', t: 'Porque en una arquitectura de microservicios real, las instancias de los servicios cambian constantemente. Un servicio puede estar en el puerto 3006 hoy, pero mañana se reinicia y quizás está en otra dirección. En producción con múltiples instancias del mismo servicio para balanceo de carga, necesitas saber cuáles están activas. Eureka sabe eso en tiempo real.' },
+    ]
+  },
+
+  // ──────────────────────────────────────────────
+  // 5: EUREKA — Cómo funciona internamente
+  // ──────────────────────────────────────────────
+  {
+    id: 'eureka-2',
+    topic: 'eureka',
+    title: '📡 Eureka — Cómo funciona internamente',
+    subtitle: 'Registro, heartbeat y descubrimiento',
+    flow: 'Microservicio arranca → Se registra en Eureka (nombre + IP + puerto) → Eureka guarda en su registro → Cada 30s envía heartbeat → Gateway consulta Eureka → Obtiene dirección del servicio → Hace la petición directa',
+    chips: ['Self-registration', 'Client-side discovery', 'Registro en caché', '@EnableEurekaServer', '@EnableEurekaClient'],
+    lines: [
+      { s: 'A', t: 'Cuando el microservicio de Citas arranca, Spring Cloud automáticamente lo registra en Eureka. Le dice: "Soy SERVICIO-CITAS, mi dirección es localhost, mi puerto es 3006, y estoy activo." Eureka guarda esa información en su registro interno.' },
+      { s: 'B', t: '¿Y cómo sabe Eureka si el servicio sigue vivo?' },
+      { s: 'A', t: 'Por un mecanismo llamado heartbeat o latido. Cada treinta segundos, el microservicio le envía un "sigo vivo" a Eureka. Si Eureka no recibe ese latido en noventa segundos, asume que el servicio murió y lo elimina del registro. Así el Gateway nunca intenta contactar un servicio que ya no existe.' },
+      { s: 'B', t: '¿Cómo se configura en el código de MediLink?' },
+      { s: 'A', t: 'En el servidor Eureka, en la clase principal tienes la anotación @EnableEurekaServer. Eso es todo lo que necesita para convertirse en el servidor de registro. En cada microservicio, en el application.properties, configuras la URL de Eureka y el nombre del servicio, por ejemplo SERVICIO-CITAS. Spring Cloud hace el resto automáticamente.' },
+      { s: 'B', t: '¿Y el Gateway cómo usa Eureka?' },
+      { s: 'A', t: 'El Gateway está configurado con rutas que usan el nombre lógico del servicio en lugar de una dirección IP. Por ejemplo, lb://SERVICIO-CITAS. El prefijo "l b" significa load balancer. El Gateway consulta a Eureka: ¿dónde está SERVICIO-CITAS? Eureka responde con la lista de instancias activas, y el Gateway elige una usando balanceo de carga round-robin.' },
+    ]
+  },
+
+  // ──────────────────────────────────────────────
+  // 6: EUREKA — Sin Eureka + preguntas difíciles
+  // ──────────────────────────────────────────────
+  {
+    id: 'eureka-3',
+    topic: 'eureka',
+    title: '📡 Eureka — Sin Eureka, alternativas y defensa oral',
+    subtitle: 'Qué pasa si no está y cómo responder al profesor',
+    flow: null,
+    chips: ['Consul', 'Zookeeper', 'Kubernetes DNS', 'Self-Healing', 'Hard-coded URL'],
+    lines: [
+      { s: 'B', t: '¿Qué pasa si no usan Eureka?' },
+      { s: 'A', t: 'Sin Eureka, tendrías que hardcodear las URLs de cada microservicio directamente en el Gateway o en los archivos de configuración. Eso funciona en desarrollo, pero en producción es un desastre. Si el servicio de Citas se cae y se reinicia en otra dirección, el Gateway seguiría intentando contactar la dirección antigua y fallaría. No hay autorecuperación.' },
+      { s: 'B', t: '¿Qué alternativas existen a Eureka?' },
+      { s: 'A', t: 'La alternativa más popular es Consul de HashiCorp. También existe Zookeeper de Apache. En entornos de Kubernetes, el propio DNS de Kubernetes actúa como descubridor de servicios y muchos proyectos no necesitan Eureka si ya están en Kubernetes. Para MediLink con Spring Cloud, Eureka es la opción más natural porque se integra con cero configuración adicional.' },
+      { s: 'B', t: 'Pregunta difícil: ¿Si Eureka se cae, colapsa todo MediLink?' },
+      { s: 'A', t: 'Excelente pregunta. No necesariamente. Los clientes de Eureka tienen un caché local del registro. Si Eureka se cae por un momento, los microservicios siguen usando la última información que tenían del registro. Sí habría problemas si necesitan descubrir servicios nuevos que no estaban en el caché. Por eso en producción se despliegan múltiples instancias de Eureka en alta disponibilidad. En MediLink con Docker Compose tenemos una sola instancia, lo cual es suficiente para desarrollo y demostración.' },
+      { s: 'B', t: '¿Cómo responderías eso en la defensa?' },
+      { s: 'A', t: 'Dirías: "Eureka tiene un mecanismo de caché en cada cliente. Si el servidor Eureka falla momentáneamente, los microservicios siguen operando con la información cacheada. En producción empresarial se despliegan múltiples instancias de Eureka para alta disponibilidad. Para MediLink, que es un sistema académico, una instancia es suficiente, pero reconocemos esa limitación y sabemos cómo escalarla."' },
+    ]
+  },
+
+  // ──────────────────────────────────────────────
+  // 7: GATEWAY — Qué es + flujo completo
+  // ──────────────────────────────────────────────
+  {
+    id: 'gateway-1',
+    topic: 'gateway',
+    title: '🚪 Spring Cloud Gateway — Qué es y el flujo completo',
+    subtitle: 'La puerta principal de MediLink',
+    flow: 'Usuario / Postman → localhost:8080/api/citas → Gateway (8080) → Eureka → SERVICIO-CITAS (3006) → Controller → Service → Repository → MySQL Citas → respuesta JSON → Gateway → Usuario',
+    chips: ['API Gateway', 'Enrutamiento', 'Filtros', 'Load Balancer', 'Puerto 8080'],
+    lines: [
+      { s: 'A', t: 'Spring Cloud Gateway es el punto de entrada único a toda la arquitectura de MediLink. Funciona en el puerto 8080. Imagínalo como la puerta principal de un edificio. No importa a qué apartamento quieras ir, primero pasas por la portería. El Gateway es esa portería.' },
+      { s: 'B', t: 'Descríbeme el recorrido completo de una petición, desde Postman hasta la base de datos.' },
+      { s: 'A', t: 'Perfecto. El recorrido completo es así. Primero, desde Postman envías un GET a localhost:8080/api/citas. Esa petición llega al Gateway en el puerto 8080.' },
+      { s: 'A', t: 'Segundo, el Gateway lee la ruta y sabe que las rutas que empiezan con /api/citas pertenecen al SERVICIO-CITAS. Consulta a Eureka: ¿dónde está ese servicio? Eureka responde: está en el puerto 3006.' },
+      { s: 'A', t: 'Tercero, el Gateway redirige la petición al microservicio de Citas en el puerto 3006. Esa petición llega al Controller de Citas en Spring Boot.' },
+      { s: 'A', t: 'Cuarto, el Controller llama al Service, que contiene la lógica de negocio. El Service llama al Repository, que usa JPA para consultar la base de datos MySQL del microservicio de Citas.' },
+      { s: 'A', t: 'Quinto, MySQL devuelve los datos. El Repository los convierte a objetos Java. El Service los procesa. El Controller construye la respuesta, incluyendo los links de HATEOAS si estamos en la versión dos. Esa respuesta sube por el mismo camino: Controller, Service, Gateway, y llega a Postman como un JSON.' },
+      { s: 'B', t: '¿Por qué el usuario nunca llama directamente al puerto 3006?' },
+      { s: 'A', t: 'Porque el Gateway es el único punto de entrada. Los puertos de los microservicios están internamente en la red de Docker y no están expuestos al exterior. Esto es una práctica de seguridad fundamental. El Gateway puede hacer autenticación, autorización, límite de peticiones, logging, todo en un solo lugar, antes de que la petición llegue a cualquier microservicio.' },
+    ]
+  },
+
+  // ──────────────────────────────────────────────
+  // 8: GATEWAY — Sin Gateway + alternativas
+  // ──────────────────────────────────────────────
+  {
+    id: 'gateway-2',
+    topic: 'gateway',
+    title: '🚪 Gateway — Sin Gateway, alternativas y preguntas difíciles',
+    subtitle: 'Qué pasaría y cómo responder al evaluador',
+    flow: null,
+    chips: ['NGINX', 'Kong', 'Zuul', 'CORS', 'Seguridad centralizada'],
+    lines: [
+      { s: 'B', t: '¿Qué pasa si no usan Gateway?' },
+      { s: 'A', t: 'Sin Gateway, el cliente tendría que saber la dirección exacta de cada microservicio. Si tienes cinco servicios, el frontend tiene que conocer y manejar cinco URLs diferentes. Cada servicio tendría que implementar por separado la autenticación, la validación de tokens, el manejo de CORS, el logging. Sería duplicación de código masiva y un desastre de mantenimiento.' },
+      { s: 'B', t: '¿Se puede reemplazar Spring Cloud Gateway por algo más?' },
+      { s: 'A', t: 'Sí. NGINX es una alternativa muy usada como API Gateway, especialmente en producción. Kong es otro API Gateway popular con plugins para autenticación. Zuul fue el predecesor de Spring Cloud Gateway, también de Netflix, pero está en modo de mantenimiento. Para MediLink, Spring Cloud Gateway es ideal porque se integra nativamente con Eureka y el ecosistema Spring.' },
+      { s: 'B', t: 'Pregunta difícil: ¿Spring Cloud Gateway no es un cuello de botella? Todo pasa por ahí.' },
+      { s: 'A', t: 'Es una pregunta muy válida. Potencialmente sí, si el Gateway no escala. Pero Spring Cloud Gateway está construido sobre Spring WebFlux y el modelo reactivo, lo que significa que maneja miles de peticiones concurrentes con muy pocos hilos, a diferencia de los modelos síncronos. Además, el Gateway se puede escalar horizontalmente, es decir, tener múltiples instancias detrás de un balanceador de carga. En MediLink tenemos una instancia para efectos académicos, pero la arquitectura lo soporta.' },
+      { s: 'B', t: '¿Cómo respondes eso en defensa?' },
+      { s: 'A', t: 'Dirías: "Spring Cloud Gateway usa programación reactiva sobre Project Reactor, lo que le permite manejar alta concurrencia con un modelo no bloqueante. No crea un hilo por petición sino que usa event loops. Esto lo hace muy eficiente. Y si se necesitara mayor capacidad, se puede escalar horizontalmente como cualquier otro contenedor Docker."' },
+    ]
+  },
+
+  // ──────────────────────────────────────────────
+  // 9: SWAGGER — Qué es + cómo funciona
+  // ──────────────────────────────────────────────
+  {
+    id: 'swagger-1',
+    topic: 'swagger',
+    title: '📄 Swagger — Qué es y cómo funciona en MediLink',
+    subtitle: 'El manual interactivo de tu API',
+    flow: 'Spring Boot arranca → SpringDoc analiza anotaciones → Genera JSON OpenAPI → Disponible en /v3/api-docs → Swagger UI en /doc/swagger-ui.html lee ese JSON → Muestra interfaz interactiva',
+    chips: ['OpenAPI 3.0', 'SpringDoc', '@Operation', '@ApiResponse', '/doc/swagger-ui.html'],
+    lines: [
+      { s: 'A', t: 'Swagger es una herramienta de documentación de APIs. Usando la especificación OpenAPI 3.0, genera automáticamente una interfaz web interactiva donde cualquier desarrollador puede ver todos los endpoints disponibles, los parámetros que acepta cada uno, el formato de la respuesta, y además puede probarlo directamente desde el navegador sin necesidad de Postman.' },
+      { s: 'B', t: '¿Cómo funciona internamente?' },
+      { s: 'A', t: 'En MediLink usan la librería SpringDoc OpenAPI. Cuando Spring Boot arranca, SpringDoc escanea todos los Controllers de tu aplicación. Lee las anotaciones como @GetMapping, @PostMapping, @PathVariable, @RequestBody, y construye automáticamente un documento JSON en el formato OpenAPI. Ese documento está disponible en la ruta /v3/api-docs.' },
+      { s: 'A', t: 'La interfaz gráfica de Swagger UI lee ese JSON y lo convierte en una página web interactiva y amigable. En MediLink está disponible en /doc/swagger-ui.html. Ahí puedes ver todos los endpoints del servicio, hacer clic en uno, poner los parámetros, ejecutarlo y ver la respuesta en tiempo real.' },
+      { s: 'B', t: '¿Y si quieres agregar más descripción de la que infiere automáticamente?' },
+      { s: 'A', t: 'Usas anotaciones adicionales en el código. Por ejemplo, @Operation con summary y description para describir qué hace el endpoint. @ApiResponse para documentar los códigos de respuesta posibles, como 200 OK, 404 no encontrado, 400 bad request. Y @Parameter para describir cada parámetro en detalle. Así la documentación queda mucho más completa y útil para otros desarrolladores.' },
+      { s: 'B', t: 'Pregunta difícil: ¿No es Swagger una brecha de seguridad? Cualquiera puede ver tus endpoints.' },
+      { s: 'A', t: 'Muy buena pregunta. En desarrollo y en entornos académicos, Swagger está habilitado para facilitar las pruebas. En producción, la práctica estándar es deshabilitar Swagger o protegerlo con autenticación. Se puede configurar con Spring Security para que solo usuarios con rol ADMIN puedan acceder a la documentación. En MediLink, para la entrega académica, lo mantenemos accesible, pero reconocemos que en un entorno real lo protegeríamos.' },
+    ]
+  },
+
+  // ──────────────────────────────────────────────
+  // 10: SWAGGER — Sin Swagger + alternativas
+  // ──────────────────────────────────────────────
+  {
+    id: 'swagger-2',
+    topic: 'swagger',
+    title: '📄 Swagger — Sin Swagger, alternativas y defensa oral',
+    subtitle: 'Qué pierdes y cómo defenderlo',
+    flow: null,
+    chips: ['Postman Collections', 'Redoc', 'Stoplight', 'Documentación manual', 'DX'],
+    lines: [
+      { s: 'B', t: '¿Qué pasa si no usan Swagger?' },
+      { s: 'A', t: 'Sin Swagger, la documentación de la API tiene que escribirse manualmente. Eso significa un documento Word o un README que se desactualiza constantemente y nunca coincide con el código real. El equipo de frontend o cualquier consumidor de la API pierde tiempo preguntando "¿cuál es el formato de este endpoint?". La experiencia del desarrollador se degrada enormemente.' },
+      { s: 'B', t: '¿Qué alternativas existen?' },
+      { s: 'A', t: 'Redoc es una alternativa a la interfaz visual de Swagger que genera documentación más elegante y limpia. Postman tiene su propio sistema de colecciones que sirve de documentación. Stoplight es una plataforma profesional de diseño y documentación de APIs. Pero todas comparten la misma especificación base, que es OpenAPI, así que si ya tienes el JSON de OpenAPI generado por SpringDoc, puedes usar cualquiera de esas interfaces.' },
+      { s: 'B', t: '¿Cómo debo responder si me preguntan por qué está en /doc/swagger-ui.html y no en /swagger-ui.html?' },
+      { s: 'A', t: 'Dirías: "La ruta /doc fue configurada en el application.properties con la propiedad springdoc.swagger-ui.path igual a /doc/swagger-ui.html. Esto es una personalización intencional. La ruta por defecto de SpringDoc es /swagger-ui.html, pero nosotros la movimos a /doc para organizarla mejor y porque en algunos casos el path por defecto puede generar conflictos con otras configuraciones de Spring Security."' },
+    ]
+  },
+
+  // ──────────────────────────────────────────────
+  // 11: HATEOAS — Qué es + problema
+  // ──────────────────────────────────────────────
+  {
+    id: 'hateoas-1',
+    topic: 'hateoas',
+    title: '🔗 HATEOAS — Qué es y qué problema resuelve',
+    subtitle: 'La API que te dice a dónde ir después',
+    flow: null,
+    chips: ['REST Nivel 3', 'Richardson Maturity Model', 'EntityModel', 'CollectionModel', '_links'],
+    lines: [
+      { s: 'A', t: 'HATEOAS es un acrónimo que viene del inglés Hypermedia As The Engine Of Application State. Es el nivel más alto del modelo de madurez REST, conocido como el modelo de Richardson. En términos simples, una respuesta con HATEOAS no solo te da los datos que pediste, sino que también te dice qué puedes hacer a continuación con esos datos, a través de links incluidos en la respuesta.' },
+      { s: 'B', t: 'Dame un ejemplo concreto con MediLink.' },
+      { s: 'A', t: 'Claro. Si haces un GET a /api/v2/citas/1, en lugar de recibir solo los datos de la cita, recibes los datos más una sección llamada underscore links. Dentro de links ves: self con la URL de esta misma cita, update con la URL para actualizarla, delete con la URL para eliminarla, y médico con la URL para ver el médico asignado a esa cita. El cliente nunca necesita construir URLs manualmente. Las URLs vienen en la respuesta.' },
+      { s: 'B', t: '¿Qué problema resuelve eso?' },
+      { s: 'A', t: 'Resuelve el problema del acoplamiento entre cliente y servidor. Sin HATEOAS, si el servidor cambia la estructura de sus URLs, el cliente se rompe porque tenía las URLs hardcodeadas. Con HATEOAS, el cliente solo necesita conocer la URL inicial. A partir de ahí, sigue los links de cada respuesta. Si el servidor cambia una URL, solo actualiza el link en la respuesta y el cliente lo sigue sin romperse.' },
+    ]
+  },
+
+  // ──────────────────────────────────────────────
+  // 12: HATEOAS — Cómo funciona en el código
+  // ──────────────────────────────────────────────
+  {
+    id: 'hateoas-2',
+    topic: 'hateoas',
+    title: '🔗 HATEOAS — Cómo funciona internamente en MediLink',
+    subtitle: 'EntityModel, CollectionModel y ModelAssembler',
+    flow: 'GET /api/v2/citas/1 → Gateway → Controller (v2) → Service → Repository → Entidad Cita → ModelAssembler → EntityModel<Cita> con _links → JSON con datos + links → Usuario',
+    chips: ['EntityModel', 'CollectionModel', 'ModelAssembler', 'WebMvcLinkBuilder', '/api/v2'],
+    lines: [
+      { s: 'A', t: 'En MediLink, HATEOAS está implementado en la versión dos de la API, es decir, todos los endpoints que usan HATEOAS están bajo /api/v2. La versión uno en /api/v1 devuelve JSON simple sin links.' },
+      { s: 'B', t: '¿Cómo se implementa en el código?' },
+      { s: 'A', t: 'Hay tres componentes clave. Primero, el EntityModel. Cuando quieres devolver una sola entidad, por ejemplo una Cita, la envuelves en un EntityModel de Cita. Este wrapper agrega la sección underscore links al JSON.' },
+      { s: 'A', t: 'Segundo, el CollectionModel. Cuando devuelves una lista de citas, las envuelves en un CollectionModel de EntityModel de Cita. Esto agrega links tanto a la colección como a cada elemento individual.' },
+      { s: 'A', t: 'Tercero, el ModelAssembler. Para no repetir la lógica de construcción de links en cada Controller, creas una clase que implementa RepresentationModelAssembler. Esta clase tiene un método toModel que recibe una Cita y devuelve un EntityModel de Cita con todos los links construidos.' },
+      { s: 'B', t: '¿Cómo se construyen los links exactamente?' },
+      { s: 'A', t: 'Con la clase WebMvcLinkBuilder. Usas el método linkTo methodOn del Controller, y Spring genera automáticamente la URL correcta. Por ejemplo, linkTo methodOn CitasController toGet uno, con rel self. Y linkTo methodOn CitasController toGetAll con rel citas. Spring construye la URL completa incluyendo el contexto de la aplicación.' },
+      { s: 'B', t: '¿Qué se ve en el JSON final?' },
+      { s: 'A', t: 'El JSON tiene dos partes. La primera es el objeto normal de la cita, con todos sus campos. La segunda es la sección underscore links, que contiene un objeto por cada relación. Cada relación tiene una clave que es el nombre lógico, como self, update o médico, y dentro un objeto href con la URL completa. Eso es lo que hace tan navegable la API.' },
+    ]
+  },
+
+  // ──────────────────────────────────────────────
+  // 13: HATEOAS — Sin HATEOAS + preguntas difíciles
+  // ──────────────────────────────────────────────
+  {
+    id: 'hateoas-3',
+    topic: 'hateoas',
+    title: '🔗 HATEOAS — Sin HATEOAS, alternativas y defensa oral',
+    subtitle: 'La pregunta más difícil de la defensa',
+    flow: null,
+    chips: ['GraphQL', 'JSON:API', 'HAL', 'REST Nivel 2', 'Desacoplamiento'],
+    lines: [
+      { s: 'B', t: '¿Qué pasa si no usan HATEOAS?' },
+      { s: 'A', t: 'Sin HATEOAS, la API es REST nivel dos en el modelo de Richardson. Funciona perfectamente bien para la mayoría de los casos. Los clientes simplemente tienen que conocer y memorizar las URLs de cada endpoint. El problema surge cuando cambian las URLs, cuando el equipo de frontend tiene que actualizar manualmente todas las referencias. HATEOAS no es obligatorio, pero hace la API más robusta y autoexplicativa.' },
+      { s: 'B', t: 'Pregunta trampa: ¿No es HATEOAS demasiado complejo para lo que ganan? ¿Vale la pena?' },
+      { s: 'A', t: 'Es una pregunta muy válida y honesta. La industria está dividida en esto. HATEOAS agrega complejidad al código, más clases, más configuración. En la práctica, muchos equipos de frontend prefieren APIs simples. La respuesta honesta es: en un contexto académico como MediLink, implementar HATEOAS demuestra que conocemos los estándares más altos de REST. En producción real, depende del equipo y del contexto.' },
+      { s: 'B', t: '¿Qué alternativas existen?' },
+      { s: 'A', t: 'JSON colon API es una especificación alternativa para APIs RESTful con estructura estandarizada y links. HAL, Hypertext Application Language, es otro formato para incluir links en JSON. GraphQL es una alternativa completa al paradigma REST que permite al cliente especificar exactamente qué datos necesita.' },
+      { s: 'B', t: '¿Cómo respondes en la defensa si el profesor pregunta "¿para qué sirve el /api/v2 si también tienen /api/v1"?' },
+      { s: 'A', t: 'Dirías: "Mantenemos ambas versiones para demostrar la evolución de la API. La versión uno es la implementación REST estándar, simple y directa, ideal para clientes que solo necesitan los datos. La versión dos incorpora HATEOAS, haciendo la API navegable por hipermedia. Esta coexistencia también demuestra versionamiento de API, que es una práctica importante para no romper clientes existentes cuando evolucionas tu interfaz."' },
+      { s: 'B', t: 'Última pregunta difícil: Si el profesor te dice "demuéstrame en vivo cómo funciona HATEOAS", ¿qué haces?' },
+      { s: 'A', t: 'Abres Postman o Swagger en /doc/swagger-ui.html. Ejecutas un GET a /api/v2/citas/1. En la respuesta, muestras el objeto cita y señalas la sección underscore links. Dices: "Aquí, el link self apunta a la propia cita. El link update me dice dónde hacer el PUT para modificarla. El link delete me dice dónde hacer el DELETE. El cliente no construye ninguna URL. Las sigue desde la respuesta." Luego puedes hacer clic en el link self en el navegador y muestra que navega correctamente. Eso impresiona a cualquier evaluador.' },
+    ]
+  },
+
+  // ──────────────────────────────────────────────
+  // 14: RESUMEN FINAL
+  // ──────────────────────────────────────────────
+  {
+    id: 'cierre',
+    topic: 'intro',
+    title: '🎯 Resumen y tips finales para la defensa',
+    subtitle: 'Las frases que necesitas memorizar',
+    flow: null,
+    chips: ['Confianza', 'Tecnicidad', 'Ejemplos concretos', 'Honestidad intelectual', 'Dominio del tema'],
+    lines: [
+      { s: 'A', t: 'Recapitulemos lo más importante para tu defensa. Docker es la caja que empaca cada microservicio con todo lo que necesita. Resuelve el problema de "en mi máquina funciona". En MediLink, cada servicio tiene su Dockerfile y se orquestan con Docker Compose.' },
+      { s: 'A', t: 'Eureka Server es la guía telefónica viva de los microservicios. Cada servicio se registra al arrancar y envía un heartbeat cada treinta segundos. El Gateway consulta Eureka para saber a dónde dirigir cada petición.' },
+      { s: 'A', t: 'Spring Cloud Gateway en el puerto 8080 es la puerta principal de MediLink. Todo el tráfico externo pasa por él. Hace enrutamiento inteligente, puede hacer autenticación centralizada, y usa Eureka para descubrir los servicios destino.' },
+      { s: 'A', t: 'Swagger con SpringDoc genera automáticamente documentación interactiva de la API disponible en /doc/swagger-ui.html. Escanea los Controllers y crea el JSON de OpenAPI que Swagger UI convierte en una interfaz navegable.' },
+      { s: 'A', t: 'HATEOAS en /api/v2 hace que las respuestas incluyan links de navegación. Usa EntityModel, CollectionModel y ModelAssembler. El cliente recibe no solo datos, sino también las URLs de las acciones disponibles.' },
+      { s: 'B', t: 'Y el tip más importante para la defensa: cuando el profesor te haga una pregunta difícil, no entres en pánico. Respira. Menciona el problema que resuelve, cómo funciona en MediLink con un ejemplo concreto, y reconoce honestamente las limitaciones. Los profesores respetan más a una estudiante que conoce los límites de su solución que a una que finge que todo es perfecto.' },
+      { s: 'A', t: 'Exactamente. Frase de cierre para memorizar: "En MediLink tomamos decisiones arquitectónicas basadas en las mejores prácticas de microservicios con Spring Cloud. Cada herramienta resuelve un problema específico: Docker garantiza reproducibilidad, Eureka resuelve el descubrimiento dinámico, Gateway centraliza el punto de entrada, Swagger facilita la documentación viva, y HATEOAS eleva la API al nivel tres de REST. Somos conscientes de las limitaciones de nuestra implementación académica y sabemos cómo escalarla en un entorno de producción real."' },
+      { s: 'B', t: 'Con eso, estás lista. Mucho éxito en tu defensa. Tú tienes el dominio técnico. Ahora solo falta proyectarlo con confianza.' },
+    ]
+  }
+];
+
+// ============================================================
+// AUDIO ENGINE
+// ============================================================
+let synth = window.speechSynthesis;
+let voices = [];
+let voiceA = null;
+let voiceB = null;
+let currentSegIdx = 0;
+let currentLineIdx = 0;
+let allLines = [];
+let isPlaying = false;
+let isPaused = false;
+let currentUtterance = null;
+let playbackSpeed = 0.9;
+let activeFilter = 'all';
+
+function buildAllLines() {
+  allLines = [];
+  const segs = activeFilter === 'all'
+    ? segments
+    : segments.filter(s => s.topic === activeFilter || s.id === 'intro' || s.id === 'cierre');
+  segs.forEach((seg, si) => {
+    seg.lines.forEach((line, li) => {
+      allLines.push({ segId: seg.id, segIdx: segments.indexOf(seg), lineIdx: li, ...line });
+    });
+  });
+}
+
+function loadVoices() {
+  voices = synth.getVoices();
+  const spanish = voices.filter(v => v.lang.startsWith('es'));
+  const selA = document.getElementById('voiceA');
+  const selB = document.getElementById('voiceB');
+  selA.innerHTML = '';
+  selB.innerHTML = '';
+  const all = spanish.length > 0 ? spanish : voices;
+  all.forEach((v, i) => {
+    const optA = new Option(`${v.name} (${v.lang})`, i);
+    const optB = new Option(`${v.name} (${v.lang})`, i);
+    selA.appendChild(optA);
+    selB.appendChild(optB);
+  });
+  if (all.length > 1) selB.selectedIndex = 1;
+  updateSelectedVoices();
+}
+
+function updateSelectedVoices() {
+  const all = voices.filter(v => v.lang.startsWith('es'));
+  const src = all.length > 0 ? all : voices;
+  const iA = parseInt(document.getElementById('voiceA').value) || 0;
+  const iB = parseInt(document.getElementById('voiceB').value) || 0;
+  voiceA = src[iA] || src[0];
+  voiceB = src[iB] || src[0];
+}
+
+document.getElementById('voiceA').onchange = updateSelectedVoices;
+document.getElementById('voiceB').onchange = updateSelectedVoices;
+
+if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = loadVoices;
+setTimeout(loadVoices, 300);
+
+function updateSpeed(v) {
+  playbackSpeed = parseFloat(v);
+  document.getElementById('speedVal').textContent = v + '×';
+}
+
+function setStatus(state, text, prog) {
+  const dot = document.getElementById('statusDot');
+  dot.className = 'status-dot' + (state ? ' ' + state : '');
+  document.getElementById('statusText').textContent = text;
+  document.getElementById('statusProgress').textContent = prog || '';
+}
+
+function updateProgress(current, total) {
+  const pct = total > 0 ? (current / total) * 100 : 0;
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+function highlightLine(segId, lineIdx) {
+  document.querySelectorAll('.dialogue-line').forEach(el => el.classList.remove('current'));
+  const el = document.querySelector(`.dialogue-line[data-seg="${segId}"][data-line="${lineIdx}"]`);
+  if (el) {
+    el.classList.add('current');
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  // Mark segment as playing
+  document.querySelectorAll('.segment').forEach(s => s.classList.remove('playing'));
+  const segEl = document.querySelector(`.segment[data-id="${segId}"]`);
+  if (segEl) {
+    segEl.classList.add('playing');
+    // Auto-expand
+    if (!segEl.classList.contains('expanded')) {
+      segEl.classList.add('expanded');
+    }
+  }
+}
+
+function speakLine(line, onEnd) {
+  updateSelectedVoices();
+  const u = new SpeechSynthesisUtterance(line.t);
+  u.voice = line.s === 'A' ? voiceA : voiceB;
+  u.rate = playbackSpeed;
+  u.pitch = line.s === 'B' ? 1.1 : 0.95;
+  u.lang = 'es-ES';
+  u.onend = onEnd;
+  u.onerror = () => { setTimeout(onEnd, 200); };
+  currentUtterance = u;
+  synth.speak(u);
+}
+
+function playAll() {
+  if (isPlaying) return;
+  synth.cancel();
+  buildAllLines();
+  currentLineIdx = 0;
+  isPlaying = true;
+  isPaused = false;
+  document.getElementById('playAllBtn').disabled = true;
+  document.getElementById('pauseBtn').disabled = false;
+  document.getElementById('resumeBtn').disabled = true;
+  playNextLine();
+}
+
+function playNextLine() {
+  if (!isPlaying || currentLineIdx >= allLines.length) {
+    finishPlayback();
+    return;
+  }
+  const line = allLines[currentLineIdx];
+  const speaker = line.s === 'A' ? 'Explicador' : 'Profesor';
+  setStatus('playing', `${speaker}: "${line.t.substring(0, 60)}..."`, `${currentLineIdx + 1}/${allLines.length}`);
+  updateProgress(currentLineIdx + 1, allLines.length);
+  highlightLine(line.segId, line.lineIdx);
+  speakLine(line, () => {
+    if (!isPlaying) return;
+    currentLineIdx++;
+    setTimeout(playNextLine, 300);
+  });
+}
+
+function finishPlayback() {
+  isPlaying = false;
+  isPaused = false;
+  document.getElementById('playAllBtn').disabled = false;
+  document.getElementById('pauseBtn').disabled = true;
+  document.getElementById('resumeBtn').disabled = true;
+  setStatus('', 'Reproducción completada ✓', '');
+  updateProgress(1, 1);
+  document.querySelectorAll('.segment').forEach(s => s.classList.remove('playing'));
+  document.querySelectorAll('.dialogue-line').forEach(el => el.classList.remove('current'));
+}
+
+function pauseAudio() {
+  if (!isPlaying || isPaused) return;
+  synth.pause();
+  isPaused = true;
+  document.getElementById('pauseBtn').disabled = true;
+  document.getElementById('resumeBtn').disabled = false;
+  setStatus('paused', 'Pausado · Haz clic en Continuar', '');
+}
+
+function resumeAudio() {
+  if (!isPaused) return;
+  synth.resume();
+  isPaused = false;
+  document.getElementById('pauseBtn').disabled = false;
+  document.getElementById('resumeBtn').disabled = true;
+  setStatus('playing', 'Reanudando...', '');
+}
+
+function stopAudio() {
+  synth.cancel();
+  isPlaying = false;
+  isPaused = false;
+  currentUtterance = null;
+  document.getElementById('playAllBtn').disabled = false;
+  document.getElementById('pauseBtn').disabled = true;
+  document.getElementById('resumeBtn').disabled = true;
+  setStatus('', 'Detenido · Listo para reproducir', '');
+  updateProgress(0, 1);
+  document.querySelectorAll('.segment').forEach(s => s.classList.remove('playing'));
+  document.querySelectorAll('.dialogue-line').forEach(el => el.classList.remove('current'));
+}
+
+function playSegment(segId) {
+  synth.cancel();
+  isPlaying = false;
+  setTimeout(() => {
+    const seg = segments.find(s => s.id === segId);
+    if (!seg) return;
+    buildAllLines();
+    const startIdx = allLines.findIndex(l => l.segId === segId);
+    if (startIdx === -1) return;
+    // Rebuild allLines for this segment only
+    const segLines = seg.lines.map((l, i) => ({ segId: seg.id, segIdx: segments.indexOf(seg), lineIdx: i, ...l }));
+    let localLines = [...segLines];
+    let idx = 0;
+    isPlaying = true;
+    document.getElementById('playAllBtn').disabled = true;
+    document.getElementById('pauseBtn').disabled = false;
+    document.getElementById('resumeBtn').disabled = true;
+
+    function next() {
+      if (!isPlaying || idx >= localLines.length) {
+        isPlaying = false;
+        document.getElementById('playAllBtn').disabled = false;
+        document.getElementById('pauseBtn').disabled = true;
+        document.getElementById('resumeBtn').disabled = true;
+        setStatus('', 'Segmento completado ✓', '');
+        return;
+      }
+      const line = localLines[idx];
+      const speaker = line.s === 'A' ? 'Explicador' : 'Profesor';
+      setStatus('playing', `${speaker}: "${line.t.substring(0, 60)}..."`, `${idx + 1}/${localLines.length}`);
+      updateProgress(idx + 1, localLines.length);
+      highlightLine(line.segId, line.lineIdx);
+      speakLine(line, () => { if (!isPlaying) return; idx++; setTimeout(next, 250); });
+    }
+    next();
+  }, 100);
+}
+
+// ============================================================
+// RENDER
+// ============================================================
+function filterTab(topic, btn) {
+  activeFilter = topic;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSegments();
+}
+
+function renderSegments() {
+  const container = document.getElementById('segmentsContainer');
+  container.innerHTML = '';
+  const filtered = activeFilter === 'all'
+    ? segments
+    : segments.filter(s => s.topic === activeFilter || s.id === 'intro' || s.id === 'cierre');
+
+  filtered.forEach((seg, idx) => {
+    const div = document.createElement('div');
+    div.className = 'segment';
+    div.dataset.id = seg.id;
+
+    // Header
+    const header = document.createElement('div');
+    header.className = 'segment-header';
+    header.onclick = () => div.classList.toggle('expanded');
+
+    const num = document.createElement('div');
+    num.className = 'seg-num';
+    num.textContent = (idx + 1).toString().padStart(2, '0');
+
+    const info = document.createElement('div');
+    info.className = 'seg-info';
+    info.innerHTML = `<div class="seg-title">${seg.title}</div>
+      <div class="seg-meta"><span>${seg.subtitle}</span></div>`;
+
+    const playBtn = document.createElement('button');
+    playBtn.className = 'seg-play-btn';
+    playBtn.textContent = '▶';
+    playBtn.title = 'Reproducir este segmento';
+    playBtn.onclick = (e) => { e.stopPropagation(); playSegment(seg.id); };
+
+    header.appendChild(num);
+    header.appendChild(info);
+    header.appendChild(playBtn);
+    div.appendChild(header);
+
+    // Body
+    const body = document.createElement('div');
+    body.className = 'segment-body';
+
+    // Flow diagram
+    if (seg.flow) {
+      const flow = document.createElement('div');
+      flow.className = 'flow-box';
+      flow.innerHTML = '🔄 ' + seg.flow.split('→').map(s => s.trim()).join(' <span class="flow-arrow">→</span> ');
+      body.appendChild(flow);
+    }
+
+    // Dialogue lines
+    seg.lines.forEach((line, li) => {
+      const dl = document.createElement('div');
+      dl.className = `dialogue-line speaker-${line.s.toLowerCase()}`;
+      dl.dataset.seg = seg.id;
+      dl.dataset.line = li;
+
+      const spk = document.createElement('div');
+      spk.className = 'dl-speaker';
+      spk.innerHTML = `<span class="speaker-tag ${line.s === 'A' ? 'tag-a' : 'tag-b'}">${line.s === 'A' ? '🎤 Explicador' : '🎓 Profesor'}</span>`;
+
+      const txt = document.createElement('div');
+      txt.className = 'dl-text';
+      txt.textContent = line.t;
+
+      dl.appendChild(spk);
+      dl.appendChild(txt);
+      body.appendChild(dl);
+    });
+
+    // Chips
+    if (seg.chips && seg.chips.length) {
+      const chips = document.createElement('div');
+      chips.className = 'chips';
+      chips.style.marginTop = '12px';
+      seg.chips.forEach(c => {
+        const chip = document.createElement('span');
+        chip.className = 'chip chip-accent';
+        chip.textContent = c;
+        chips.appendChild(chip);
+      });
+      body.appendChild(chips);
+    }
+
+    div.appendChild(body);
+    container.appendChild(div);
+  });
+}
+
+renderSegments();
+</script>
+</body>
+</html>
